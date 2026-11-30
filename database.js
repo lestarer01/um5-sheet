@@ -1627,7 +1627,7 @@ const MAGIC_PATHS = {
     ]
   },
 
-      air: {
+    air: {
     name: "Path of Air",
     cost: 2,
     synergy: "movement",
@@ -1657,7 +1657,7 @@ const MAGIC_PATHS = {
     ]
   },
   
-      attraction: {
+    attraction: {
     name: "Path of Attraction",
     cost: 2,
     synergy: "knowledge",
@@ -1687,7 +1687,7 @@ const MAGIC_PATHS = {
     ]
   },
   
-      creation: {
+    creation: {
     name: "Path of Creation",
     cost: 2,
     synergy: "technology",
@@ -1711,7 +1711,7 @@ const MAGIC_PATHS = {
     ]
   },
   
-      death: {
+    death: {
     name: "Path of Death",
     cost: 2,
     synergy: "decay",
@@ -1741,7 +1741,7 @@ const MAGIC_PATHS = {
     ]
   },
   
-      decay: {
+    decay: {
     name: "Path of Decay",
     cost: 2,
     synergy: "death",
@@ -1769,7 +1769,7 @@ const MAGIC_PATHS = {
     ]
   },
 
-      earth: {
+    earth: {
     name: "Path of Earth",
     cost: 2,
     synergy: "water",
@@ -1797,7 +1797,7 @@ const MAGIC_PATHS = {
     ]
   },
 
-      flame: {
+    flame: {
     name: "Path of Flame",
     cost: 2,
     synergy: "self",
@@ -2151,7 +2151,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Tsunami", ap: 7, cc: 12, time: "1 action", range: "Sight", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
         desc: "Wall 300x300x50ft; 5d8 + Vig bludgeoning (Str save half). Moves 50ft/turn. 4d8 bludgeoning/round to those caught. +1 die per 2 dark (max +4).\n<b>Boost (DC 25):</b> dice to d10." }
     ]
-  }, 
+  } 
 };
 
 // Helper: flat spell list with path tagging for UI/filtering
