@@ -2018,7 +2018,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Lightning Sequence", ap: 10, cc: 13, time: "1 action", range: "120 ft.", duration: "Inst.", comp: "S, M", ritual: false,
         desc: "Release 2 bolts; each leaps to 2 more (max 6 targets). 7d6 + Vig mod lightning (Dex save half). +1 die per 2 dark (max +3).\n<b>Boost (DC 25):</b> 1 extra leap bolt." }
     ]
-  }
+  }, 
           
 
   protection: {
@@ -2049,7 +2049,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Impenetrable", ap: 10, cc: null, time: "1 minute", range: "Self (60-ft sphere)", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
         desc: "60ft sphere; move sphere as action. AC 10, 200 HP.\n<b>Sacrifice:</b> 2 dmg/turn.\n<b>Boost (DC 20):</b> +50 HP to field." }
     ]
-  }
+  }, 
 
 
   self: {
@@ -2086,7 +2086,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Ghost", ap: 10, cc: null, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
         desc: "Become ethereal; move through objects. Ends early if you return to reality.\n<b>Sacrifice:</b> Gain 2 exhaustion when spell ends." }
     ]
-  }
+  }, 
 
 
   technology: {
@@ -2121,7 +2121,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Hammer of SOL", ap: 12, cc: 13, time: "1 action", range: "Special", duration: "Inst.", comp: "S, M", ritual: false,
         desc: "40ft cylinder; 20d6 fire + 20d6 radiant (nuclear, counts as AP). Dex save half.\n<b>Sacrifice:</b> Ignore cover. +1 beam per 4 dark (max 3)." }
     ]
-  }
+  }, 
 
   water: {
     name: "Path of Water",
