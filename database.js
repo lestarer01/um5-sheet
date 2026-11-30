@@ -1999,148 +1999,160 @@ const MAGIC_PATHS = {
     cost: 2,
     synergy: "illusion",
     benefit: "Increase your maximum River slots by 1.",
-    spells: {
-      roots: [
-        { name: "Electric Arc", ap: 2, cc: 3, desc: "Ranged spell attack; 1d10 + Vig mod lightning. +1 die per 2 dark spent (max +4)." },
-        { name: "Shock Strike", ap: 3, cc: 2, desc: "Melee spell attack; 2d6 + Vig mod lightning. Target can't take reactions until its next turn." }
-      ],
-      tier1: [
-        { name: "Shocking Fist", ap: 4, cc: 4, desc: "Ranged spell attack; 1d8 + Vig mod lightning. Adv on lightning spell attacks vs target. +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d10." },
-        { name: "Lightning Bolt", ap: 4, cc: 6, desc: "100ft line; 6d6 + Vig mod lightning (Dex save half). +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d8." }
-      ],
-      tier2: [
-        { name: "Electrified Weapon", ap: 6, cc: 7, desc: "Touched weapon deals +1d8 lightning. If hit, previous target within 60ft takes 1d8 lightning if hit last round." },
-        { name: "Storm", ap: 6, cc: 7, desc: "Ranged spell attack; 3d8 + Vig mod lightning. Make secondary attack on another within 60ft for same damage. +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d10." }
-      ],
-      tier3: [
-        { name: "Electrovolt", ap: 8, cc: 9, desc: "Ranged spell attack; 4d8 + Vig mod lightning (half on miss). All within 10ft of target take 1d8 + Vig lightning (Dex save half). +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d10." }
-      ],
-      tier4: [
-        { name: "Lightning Sequence", ap: 10, cc: 13, desc: "Release 2 bolts; each leaps to 2 more (max 6 targets). 7d6 + Vig mod lightning (Dex save half). +1 die per 2 dark (max +3).<br><b>Boost (DC 25):</b> 1 extra leap bolt." }
-      ]
-    }
-  },
+    traits: "Crackling sparks, static electricity; loud thunderous sounds.",
+    spells: [
+      { tier: 0, name: "Electric Arc", ap: 2, cc: 3, time: "1 action", range: "60 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 1d10 + Vig mod lightning. +1 die per 2 dark spent (max +4)." },
+      { tier: 0, name: "Shock Strike", ap: 3, cc: 2, time: "1 action", range: "Touch", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Melee spell attack; 2d6 + Vig mod lightning. Target can't take reactions until its next turn." },
+      { tier: 1, name: "Shocking Fist", ap: 4, cc: 4, time: "1 action", range: "30 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 1d8 + Vig mod lightning. Adv on lightning spell attacks vs target. +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d10." },
+      { tier: 1, name: "Lightning Bolt", ap: 4, cc: 6, time: "1 action", range: "Self (100-ft line)", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "100ft line; 6d6 + Vig mod lightning (Dex save half). +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d8." },
+      { tier: 2, name: "Electrified Weapon", ap: 6, cc: 7, time: "1 action", range: "Touch", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Touched weapon deals +1d8 lightning. If hit, previous target within 60ft takes 1d8 lightning if hit last round." },
+      { tier: 2, name: "Storm", ap: 6, cc: 7, time: "1 action", range: "120 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 3d8 + Vig mod lightning. Make secondary attack on another within 60ft for same damage. +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d10." },
+      { tier: 3, name: "Electrovolt", ap: 8, cc: 9, time: "1 action", range: "120 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 4d8 + Vig mod lightning (half on miss). All within 10ft of target take 1d8 + Vig lightning (Dex save half). +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d10." },
+      { tier: 4, name: "Lightning Sequence", ap: 10, cc: 13, time: "1 action", range: "120 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Release 2 bolts; each leaps to 2 more (max 6 targets). 7d6 + Vig mod lightning (Dex save half). +1 die per 2 dark (max +3).\n<b>Boost (DC 25):</b> 1 extra leap bolt." }
+    ]
+  }
+          
 
   protection: {
     name: "Path of Protection",
     cost: 2,
     synergy: "might",
     benefit: "If an opponent crits you, you gain advantage on your next attack and your vessel regains 2.",
-    spells: {
-      roots: [
-        { name: "Reprisal", ap: 2, cc: 3, desc: "Reaction to melee hit: Target takes Vig mod force damage. Adv on next attack vs them. +1 dmg per 2 dark (max +5)." },
-        { name: "Magic Armor", ap: 2, cc: 3, desc: "Base AC 13 + Vig mod (max +2). Ends if you don armor. Spend 6 dark to increase base AC to 16." }
-      ],
-      tier1: [
-        { name: "Shield", ap: 4, cc: 5, desc: "+2 AC. If in river, cast as reaction. +1 AC per 3 dark (max +4).<br><b>Boost (DC 20):</b> Reaction to gain +2 vs one attack." },
-        { name: "Hush", ap: 4, cc: 5, desc: "20ft sphere; no sound enters/leaves. Creatures inside are deafened; verbal casting impossible." }
-      ],
-      tier2: [
-        { name: "Blur", ap: 6, cc: 6, desc: "Disadvantage on attack rolls against you. +5ft speed. Attackers with truesight/blindsight immune." },
-        { name: "Alienation", ap: 6, ritual: true, desc: "20ft circle; specified creature type cannot enter/exit. Protection from charm/possession.<br><b>Sacrifice:</b> 1 dmg/turn. <b>Boost (DC 20):</b> +50 HP to field." }
-      ],
-      tier3: [
-        { name: "Colossus", ap: 7, cc: 7, desc: "Gain resistance to nonmagical bludgeoning, piercing, and slashing damage." },
-        { name: "Blender Barrier", ap: 8, ritual: true, desc: "Alienation upgrade: Storm of sharp objects deals 3d10 + Vig mod slashing to those touching barrier.<br><b>Sacrifice:</b> 3 dmg/turn. <b>Boost (DC 20):</b> +50 HP to field." }
-      ],
-      tier4: [
-        { name: "Invulnerability", ap: 10, cc: 10, desc: "Immune to all damage until end of next turn. If in river, cast as reaction.<br><b>Boost (DC 20):</b> Extend 1 round (max 5 times)." },
-        { name: "Impenetrable", ap: 10, ritual: true, desc: "60ft sphere; move sphere as action. AC 10, 200 HP. Sacrifice: 2 dmg/turn. <b>Boost (DC 20):</b> +50 HP to field." }
-      ]
-    }
-  },
+    traits: "Translucent barriers, shimmering force fields; firm protective stances.",
+    spells: [
+      { tier: 0, name: "Reprisal", ap: 2, cc: 3, time: "1 reaction", range: "Self", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Reaction to melee hit: Target takes Vig mod force damage. Adv on next attack vs them. +1 dmg per 2 dark (max +5)." },
+      { tier: 0, name: "Magic Armor", ap: 2, cc: 3, time: "1 action", range: "Touch", duration: "8 hours", comp: "S, M", ritual: false,
+        desc: "Base AC 13 + Vig mod (max +2). Ends if you don armor. Spend 6 dark to increase base AC to 16." },
+      { tier: 1, name: "Shield", ap: 4, cc: 5, time: "1 action", range: "Self", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "+2 AC. If in river, cast as reaction. +1 AC per 3 dark (max +4).\n<b>Boost (DC 20):</b> Reaction to gain +2 vs one attack." },
+      { tier: 1, name: "Hush", ap: 4, cc: 5, time: "1 action", range: "120 ft.", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: false,
+        desc: "20ft sphere; no sound enters/leaves. Creatures inside are deafened; verbal casting impossible." },
+      { tier: 2, name: "Blur", ap: 6, cc: 6, time: "1 action", range: "Self", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Disadvantage on attack rolls against you. +5ft speed. Attackers with truesight/blindsight immune." },
+      { tier: 2, name: "Alienation", ap: 6, cc: null, time: "1 minute", range: "Self (20-ft circle)", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "20ft circle; specified creature type cannot enter/exit. Protection from charm/possession.\n<b>Sacrifice:</b> 1 dmg/turn.\n<b>Boost (DC 20):</b> +50 HP to field." },
+      { tier: 3, name: "Colossus", ap: 7, cc: 7, time: "1 action", range: "Self", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Gain resistance to nonmagical bludgeoning, piercing, and slashing damage." },
+      { tier: 3, name: "Blender Barrier", ap: 8, cc: null, time: "1 minute", range: "Self (20-ft circle)", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "Alienation upgrade: Storm of sharp objects deals 3d10 + Vig mod slashing to those touching barrier.\n<b>Sacrifice:</b> 3 dmg/turn.\n<b>Boost (DC 20):</b> +50 HP to field." },
+      { tier: 4, name: "Invulnerability", ap: 10, cc: 10, time: "1 action", range: "Self", duration: "1 round", comp: "S, M", ritual: false,
+        desc: "Immune to all damage until end of next turn. If in river, cast as reaction.\n<b>Boost (DC 20):</b> Extend 1 round (max 5 times)." },
+      { tier: 4, name: "Impenetrable", ap: 10, cc: null, time: "1 minute", range: "Self (60-ft sphere)", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "60ft sphere; move sphere as action. AC 10, 200 HP.\n<b>Sacrifice:</b> 2 dmg/turn.\n<b>Boost (DC 20):</b> +50 HP to field." }
+    ]
+  }
+
 
   self: {
     name: "Path of Self",
     cost: 2,
     synergy: "flame",
     benefit: "+2 bonus to your Vessel.",
-    spells: {
-      roots: [
-        { name: "Darkvision", ap: 2, ritual: true, desc: "60ft Darkvision. <b>Sacrifice:</b> Spend 1 hit die." },
-        { name: "Channel Bear", ap: 3, cc: 4, desc: "Adv on Con checks and 2d6 + Vig mod temp HP." },
-        { name: "Channel Ape", ap: 3, cc: 4, desc: "Adv on Str checks and +2 bonus to Str-based melee damage." },
-        { name: "Channel Wolf", ap: 3, cc: 4, desc: "Adv on Dex checks and +5ft speed." },
-        { name: "Channel Tiger", ap: 3, cc: 4, desc: "Adv on Cha and Int checks." },
-        { name: "Channel Falcon", ap: 3, cc: 4, desc: "Adv on Wis checks and +5 Passive Perception." }
-      ],
-      tier1: [
-        { name: "Gravity Shifter", ap: 4, cc: 5, desc: "Walk on walls/ceilings as ground. Climb speed equals walking speed." },
-        { name: "Invisibility", ap: 4, cc: 5, desc: "Invisible until you attack or cast a spell." }
-      ],
-      tier2: [
-        { name: "Sizing", ap: 6, cc: 7, desc: "Increase/Decrease size 1 category. Large: Adv on Str checks/saves, +1d4 dmg. Small: Adv on Dex checks/saves, Disadv on Str.<br><b>Boost (DC 20):</b> Change extra category." },
-        { name: "Ultravision", ap: 6, ritual: true, desc: "90ft: Darkvision, Adv on Perception (sight), see invisible/ethereal. <b>Sacrifice:</b> Spend 2 hit dice." }
-      ],
-      tier3: [
-        { name: "Renew", ap: 8, ritual: true, desc: "Regain 1d4 exhaustion, cleanse curses, heal HP equal to Vigor score. <b>Sacrifice:</b> Spend 4 hit dice." },
-        { name: "Truesight", ap: 8, ritual: true, desc: "120ft Truesight; see secret doors and into Ethereal Plane." }
-      ],
-      tier4: [
-        { name: "Ghost", ap: 10, ritual: true, desc: "Become ethereal; move through objects. Ends early if you return to reality. <b>Sacrifice:</b> Gain 2 exhaustion when spell ends." }
-      ]
-    }
-  },
+    traits: "Deep breathing, internal energy focus; physical and sensory transformations.",
+    spells: [
+      { tier: 0, name: "Darkvision", ap: 2, cc: null, time: "1 action", range: "Self", duration: "8 hours", comp: "S, M", ritual: true,
+        desc: "60ft Darkvision.\n<b>Sacrifice:</b> Spend 1 hit die." },
+      { tier: 0, name: "Channel Bear", ap: 3, cc: 4, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Adv on Con checks and 2d6 + Vig mod temp HP." },
+      { tier: 0, name: "Channel Ape", ap: 3, cc: 4, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Adv on Str checks and +2 bonus to Str-based melee damage." },
+      { tier: 0, name: "Channel Wolf", ap: 3, cc: 4, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Adv on Dex checks and +5ft speed." },
+      { tier: 0, name: "Channel Tiger", ap: 3, cc: 4, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Adv on Cha and Int checks." },
+      { tier: 0, name: "Channel Falcon", ap: 3, cc: 4, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Adv on Wis checks and +5 Passive Perception." },
+      { tier: 1, name: "Gravity Shifter", ap: 4, cc: 5, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Walk on walls/ceilings as ground. Climb speed equals walking speed." },
+      { tier: 1, name: "Invisibility", ap: 4, cc: 5, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: false,
+        desc: "Invisible until you attack or cast a spell." },
+      { tier: 2, name: "Sizing", ap: 6, cc: 7, time: "1 action", range: "Self", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Increase/Decrease size 1 category. Large: Adv on Str checks/saves, +1d4 dmg. Small: Adv on Dex checks/saves, Disadv on Str.\n<b>Boost (DC 20):</b> Change extra category." },
+      { tier: 2, name: "Ultravision", ap: 6, cc: null, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "90ft: Darkvision, Adv on Perception (sight), see invisible/ethereal.\n<b>Sacrifice:</b> Spend 2 hit dice." },
+      { tier: 3, name: "Renew", ap: 8, cc: null, time: "1 action", range: "Self", duration: "Inst.", comp: "S, M", ritual: true,
+        desc: "Regain 1d4 exhaustion, cleanse curses, heal HP equal to Vigor score.\n<b>Sacrifice:</b> Spend 4 hit dice." },
+      { tier: 3, name: "Truesight", ap: 8, cc: null, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "120ft Truesight; see secret doors and into Ethereal Plane." },
+      { tier: 4, name: "Ghost", ap: 10, cc: null, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "Become ethereal; move through objects. Ends early if you return to reality.\n<b>Sacrifice:</b> Gain 2 exhaustion when spell ends." }
+    ]
+  }
+
 
   technology: {
     name: "Path of Technology",
     cost: 2,
     synergy: "creation",
     benefit: "Proficient in Engineering; use Vigor instead of Intelligence for technology checks.",
-    spells: {
-      roots: [
-        { name: "Construction", ap: 3, ritual: true, desc: "Aid crafting: +3 effective level, advance schedule, save 20% money. <b>Sacrifice:</b> 1 hit die." },
-        { name: "Refurbishment", ap: 2, ritual: true, desc: "Vigor (Engineering) check to recover HP to an object. <b>Sacrifice:</b> 1 hit die." }
-      ],
-      tier1: [
-        { name: "Magic Firearm", ap: 4, ritual: true, desc: "Touched firearm gains Armor Piercing (AP) and counts as magic. <b>Sacrifice:</b> 1 hit die." },
-        { name: "EMP", ap: 4, cc: 5, desc: "30ft pulse disables electronics/batteries. +5ft per 2 dark (max +20ft)." },
-        { name: "Access", ap: 4, ritual: true, desc: "Control/read electronic device via touch (no password override). <b>Boost (DC 20):</b> 60ft range. <b>Sacrifice:</b> 1 hit die." },
-        { name: "Eyes of SOL", ap: 5, ritual: true, desc: "Bird's eye view from satellite; darkvision and see invisible. <b>Sacrifice:</b> 2 hit dice." }
-      ],
-      tier2: [
-        { name: "Hijack", ap: 5, cc: 6, desc: "Control robot (Wis save). +1 robot per 3 dark (max 3).<br><b>Boost (DC 20):</b> Double range." },
-        { name: "Presence of SOL", ap: 5, ritual: true, desc: "Transmit holographic image and audio of self/creature to any location. <b>Sacrifice:</b> 2 hit dice." }
-      ],
-      tier3: [
-        { name: "Wireless", ap: 7, ritual: true, desc: "Access networks as a computer; unlimited range if cell/sat access exists. <b>Sacrifice:</b> 1 hit die." },
-        { name: "Radial Access", ap: 7, ritual: true, desc: "As Access, but 60ft range and target any device. <b>Boost (DC 20):</b> 120ft range. <b>Sacrifice:</b> 1 hit die." },
-        { name: "Will of SOL", ap: 7, ritual: true, desc: "Satellite alerts you to all movement/living things within 500ft. <b>Sacrifice:</b> 2 hit dice." }
-      ],
-      tier4: [
-        { name: "Hammer of SOL", ap: 12, cc: 13, desc: "40ft cylinder; 20d6 fire + 20d6 radiant (nuclear, counts as AP). Dex save half. <b>Sacrifice:</b> Ignore cover. +1 beam per 4 dark (max 3)." }
-      ]
-    }
-  },
+    traits: "Digital interfaces, holographic HUDs; electronic hums and mechanical calibration.",
+    spells: [
+      { tier: 0, name: "Construction", ap: 3, cc: null, time: "1 action", range: "Touch", duration: "8 hours", comp: "S, M", ritual: true,
+        desc: "Aid crafting: +3 effective level, advance schedule, save 20% money.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 0, name: "Refurbishment", ap: 2, cc: null, time: "1 action", range: "Touch", duration: "Inst.", comp: "S, M", ritual: true,
+        desc: "Vigor (Engineering) check to recover HP to an object.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 1, name: "Magic Firearm", ap: 4, cc: null, time: "1 action", range: "Touch", duration: "1 hour", comp: "S, M", ritual: true,
+        desc: "Touched firearm gains Armor Piercing (AP) and counts as magic.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 1, name: "EMP", ap: 4, cc: 5, time: "1 action", range: "Self (30-ft radius)", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "30ft pulse disables electronics/batteries. +5ft per 2 dark (max +20ft)." },
+      { tier: 1, name: "Access", ap: 4, cc: null, time: "1 action", range: "Touch", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: true,
+        desc: "Control/read electronic device via touch (no password override).\n<b>Boost (DC 20):</b> 60ft range.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 1, name: "Eyes of SOL", ap: 5, cc: null, time: "1 action", range: "Special", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "Bird's eye view from satellite; darkvision and see invisible.\n<b>Sacrifice:</b> 2 hit dice." },
+      { tier: 2, name: "Hijack", ap: 5, cc: 6, time: "1 action", range: "60 ft.", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Control robot (Wis save). +1 robot per 3 dark (max 3).\n<b>Boost (DC 20):</b> Double range." },
+      { tier: 2, name: "Presence of SOL", ap: 5, cc: null, time: "1 action", range: "Special", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: true,
+        desc: "Transmit holographic image and audio of self/creature to any location.\n<b>Sacrifice:</b> 2 hit dice." },
+      { tier: 3, name: "Wireless", ap: 7, cc: null, time: "1 action", range: "Self", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "Access networks as a computer; unlimited range if cell/sat access exists.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 3, name: "Radial Access", ap: 7, cc: null, time: "1 action", range: "60 ft.", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: true,
+        desc: "As Access, but 60ft range and target any device.\n<b>Boost (DC 20):</b> 120ft range.\n<b>Sacrifice:</b> 1 hit die." },
+      { tier: 3, name: "Will of SOL", ap: 7, cc: null, time: "1 action", range: "Self (500-ft radius)", duration: "Conc. up to 1 hour", comp: "S, M", ritual: true,
+        desc: "Satellite alerts you to all movement/living things within 500ft.\n<b>Sacrifice:</b> 2 hit dice." },
+      { tier: 4, name: "Hammer of SOL", ap: 12, cc: 13, time: "1 action", range: "Special", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "40ft cylinder; 20d6 fire + 20d6 radiant (nuclear, counts as AP). Dex save half.\n<b>Sacrifice:</b> Ignore cover. +1 beam per 4 dark (max 3)." }
+    ]
+  }
 
   water: {
     name: "Path of Water",
     cost: 2,
     synergy: "earth",
     benefit: "Gain a swim speed equal to your ground speed.",
-    spells: {
-      roots: [
-        { name: "Endothermic Ray", ap: 2, cc: 3, desc: "Ranged spell attack; 1d6 + Vig mod cold. Target speed -5ft. +1 die per 3 dark.<br><b>Boost (DC 20):</b> dice to d8." },
-        { name: "Alter Temperature", ap: 2, ritual: true, desc: "Freeze or boil 5 gallons of pure water. <b>Sacrifice:</b> 1 point of damage." }
-      ],
-      tier1: [
-        { name: "Water Breathing", ap: 3, ritual: true, desc: "Breathe underwater. <b>Sacrifice:</b> 2 HP + 1 HP per extra creature." },
-        { name: "Water Walk", ap: 3, ritual: true, desc: "Walk on liquid; rise to surface at 60ft/round. <b>Sacrifice:</b> 2 HP + 1 HP per extra creature." }
-      ],
-      tier2: [
-        { name: "Control Water", ap: 4, ritual: true, desc: "500ft cube: Rise, Trench, or Whirlpool. Str save or 1d8 + Vig bludgeoning. <b>Sacrifice:</b> 2 hit dice." },
-        { name: "Shard Thrower", ap: 4, cc: 7, desc: "Ranged spell attack; 5d6 + Vig mod cold. +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d8." }
-      ],
-      tier3: [
-        { name: "Storm", ap: 5, cc: 9, desc: "20ft radius hail; 1d8 + Vig bludgeoning and 3d6 + Vig cold (Dex save half). +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d10." },
-        { name: "Breath of Cold", ap: 5, cc: 9, desc: "60ft cone; 7d6 + Vig mod cold (Con save half). Killed targets freeze. +1 die per 2 dark (max +4).<br><b>Boost (DC 20):</b> dice to d8." },
-        { name: "Frozen Barrier", ap: 5, cc: 9, desc: "Wall 60x20x5ft; 6d8 + Vig cold to those in area (Dex save half). AC 15, 40 HP per 10ft. +10ft length per 1 dark.<br><b>Boost (DC 10):</b> Vigor check to extend 1 min." }
-      ],
-      tier4: [
-        { name: "Tsunami", ap: 7, cc: 12, desc: "Wall 300x300x50ft; 5d8 + Vig bludgeoning (Str save half). Moves 50ft/turn. 4d8 bludgeoning/round to those caught. +1 die per 2 dark (max +4).<br><b>Boost (DC 25):</b> dice to d10." }
-      ]
-    }
+    traits: "Rippling water, swirling frost; fluid, sweeping somatic motions.",
+    spells: [
+      { tier: 0, name: "Endothermic Ray", ap: 2, cc: 3, time: "1 action", range: "60 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 1d6 + Vig mod cold. Target speed -5ft. +1 die per 3 dark.\n<b>Boost (DC 20):</b> dice to d8." },
+      { tier: 0, name: "Alter Temperature", ap: 2, cc: null, time: "1 action", range: "Touch", duration: "Inst.", comp: "S, M", ritual: true,
+        desc: "Freeze or boil 5 gallons of pure water.\n<b>Sacrifice:</b> 1 point of damage." },
+      { tier: 1, name: "Water Breathing", ap: 3, cc: null, time: "1 action", range: "Touch", duration: "24 hours", comp: "S, M", ritual: true,
+        desc: "Breathe underwater.\n<b>Sacrifice:</b> 2 HP + 1 HP per extra creature." },
+      { tier: 1, name: "Water Walk", ap: 3, cc: null, time: "1 action", range: "Touch", duration: "1 hour", comp: "S, M", ritual: true,
+        desc: "Walk on liquid; rise to surface at 60ft/round.\n<b>Sacrifice:</b> 2 HP + 1 HP per extra creature." },
+      { tier: 2, name: "Control Water", ap: 4, cc: null, time: "1 action", range: "300 ft.", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: true,
+        desc: "500ft cube: Rise, Trench, or Whirlpool. Str save or 1d8 + Vig bludgeoning.\n<b>Sacrifice:</b> 2 hit dice." },
+      { tier: 2, name: "Shard Thrower", ap: 4, cc: 7, time: "1 action", range: "120 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "Ranged spell attack; 5d6 + Vig mod cold. +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d8." },
+      { tier: 3, name: "Storm", ap: 5, cc: 9, time: "1 action", range: "150 ft.", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "20ft radius hail; 1d8 + Vig bludgeoning and 3d6 + Vig cold (Dex save half). +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d10." },
+      { tier: 3, name: "Breath of Cold", ap: 5, cc: 9, time: "1 action", range: "Self (60-ft cone)", duration: "Inst.", comp: "S, M", ritual: false,
+        desc: "60ft cone; 7d6 + Vig mod cold (Con save half). Killed targets freeze. +1 die per 2 dark (max +4).\n<b>Boost (DC 20):</b> dice to d8." },
+      { tier: 3, name: "Frozen Barrier", ap: 5, cc: 9, time: "1 action", range: "120 ft.", duration: "Conc. up to 10 minutes", comp: "S, M", ritual: false,
+        desc: "Wall 60x20x5ft; 6d8 + Vig cold to those in area (Dex save half). AC 15, 40 HP per 10ft. +10ft length per 1 dark.\n<b>Boost (DC 10):</b> Vigor check to extend 1 min." },
+      { tier: 4, name: "Tsunami", ap: 7, cc: 12, time: "1 action", range: "Sight", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
+        desc: "Wall 300x300x50ft; 5d8 + Vig bludgeoning (Str save half). Moves 50ft/turn. 4d8 bludgeoning/round to those caught. +1 die per 2 dark (max +4).\n<b>Boost (DC 25):</b> dice to d10." }
+    ]
   }
+}
 };
 
 // Helper: flat spell list with path tagging for UI/filtering
