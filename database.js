@@ -2151,8 +2151,7 @@ const MAGIC_PATHS = {
       { tier: 4, name: "Tsunami", ap: 7, cc: 12, time: "1 action", range: "Sight", duration: "Conc. up to 1 minute", comp: "S, M", ritual: false,
         desc: "Wall 300x300x50ft; 5d8 + Vig bludgeoning (Str save half). Moves 50ft/turn. 4d8 bludgeoning/round to those caught. +1 die per 2 dark (max +4).\n<b>Boost (DC 25):</b> dice to d10." }
     ]
-  }
-}
+  }, 
 };
 
 // Helper: flat spell list with path tagging for UI/filtering
