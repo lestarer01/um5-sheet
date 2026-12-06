@@ -544,34 +544,48 @@ function renderMagic() {
   const riverMax = Math.min(10, Math.max(0, vigorMod));
   if ($('m-river-max')) $('m-river-max').textContent = riverMax;
 
-  // VESSEL RULE: Vigor >= 8 required. Formula = Floor(Vigor/2) + Level
+  // VESSEL RULE REFERENCE: Floor(Vigor/2) + Level (Vigor >= 8 required)
   const baseVessel = vigorScore >= 8 ? Math.floor(vigorScore / 2) + lvl : 0;
   const exLevel = parseInt(val('m-exhaustion'), 10) || 0;
-  let calculatedMaxVessel = baseVessel;
+  let ruleMaxVessel = baseVessel;
 
   const noteEl = $('m-exhaustion-note');
   if (noteEl) {
     if (exLevel >= 5) {
-      calculatedMaxVessel = 0;
-      noteEl.textContent = 'WARNING: Max Vessel is 0 (Exhaustion 5+).';
+      ruleMaxVessel = 0;
+      noteEl.textContent = 'WARNING: Max Vessel is 0 under Exhaustion 5+.';
     } else if (exLevel >= 2) {
-      calculatedMaxVessel = Math.floor(baseVessel / 2);
-      noteEl.textContent = 'NOTICE: Max Vessel is halved due to exhaustion.';
+      ruleMaxVessel = Math.floor(baseVessel / 2);
+      noteEl.textContent = 'NOTICE: Base rule Max Vessel is halved due to Exhaustion.';
     } else {
       noteEl.textContent = '';
     }
   }
 
-  if ($('m-vessel-max')) $('m-vessel-max').value = calculatedMaxVessel;
+  // Show the standard rule value as a hint below the box
+  if ($('m-vessel-calc-hint')) {
+    $('m-vessel-calc-hint').textContent = `Rule Default: ${ruleMaxVessel} (Floor(Vig/2) + Lvl)`;
+  }
 
-  if ($('m-vessel-cur')) {
-    let curVessel = parseInt($('m-vessel-cur').value, 10) || 0;
-    if (curVessel > calculatedMaxVessel) {
-      $('m-vessel-cur').value = calculatedMaxVessel;
+  const c = getActiveChar();
+
+  // ONLY auto-fill Max Vessel if the character has never had one set
+  if ($('m-vessel-max')) {
+    if (c && (c.vesselMax === undefined || c.vesselMax === null || c.vesselMax === '')) {
+      $('m-vessel-max').value = ruleMaxVessel;
+      c.vesselMax = ruleMaxVessel;
     }
   }
 
-  // Assets are now completely handled safely by saveCurrent()
+  // Clamp current vessel if it exceeds max
+  if ($('m-vessel-cur')) {
+    const userMax = parseInt(val('m-vessel-max'), 10) || 0;
+    let curVessel = parseInt($('m-vessel-cur').value, 10) || 0;
+    if (curVessel > userMax) {
+      $('m-vessel-cur').value = userMax;
+      if (c) c.vesselCur = userMax;
+    }
+  }
 
   renderRiverSlots(riverMax);
   renderKnownSpells();
