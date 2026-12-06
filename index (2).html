@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>UM5 Tactical Sheet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ULTRAMODERN5</h1>
+    <p>Tactical Operative System</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active" data-tab="tab-list">Operatives</button>
+    <button class="tab-btn" data-tab="tab-core">Core</button>
+    <button class="tab-btn" data-tab="tab-combat">Combat</button>
+    <button class="tab-btn" data-tab="tab-skills">Skills</button>
+    <button class="tab-btn" data-tab="tab-abilities">Abilities</button>
+    <button class="tab-btn" data-tab="tab-magic">Magic</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: OPERATIVES -->
+    <section id="tab-list" class="tab-page active">
+      <div class="card">
+        <h2>Operative Roster</h2>
+        <button id="btn-new" class="btn btn-primary">+ New Operative</button>
+        <div id="roster"></div>
+      </div>
+      <!-- Export / Import Buttons -->
+  <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-secondary" id="btn-export" style="flex:1; font-size:0.75rem;">Export Character</button>
+    <button type="button" class="btn btn-secondary" id="btn-import" style="flex:1; font-size:0.75rem;">Import Character</button>
+    <input type="file" id="import-file-input" accept=".json, .txt, application/json, text/plain, */*" style="display:none;" />
+  </div>
+
+  <!-- PASTE THE STORAGE NOTE HERE -->
+  <div style="font-size:0.72rem; color:var(--muted); margin-top:10px; padding-top:8px; border-top:1px solid var(--border); line-height:1.35;">
+    🔒 <strong>Storage & Privacy:</strong> This page uses your browser/device storage to remember your operatives even after you refresh. Your characters are stored privately on your device only—not on a server. Export/backup your operatives often to avoid losing data if you clear your browser cache!
+  </div>
+</div>
+    </section>
+
+    <!-- TAB 2: CORE (REDESIGNED VITAL & STAT BLOCKS) -->
+    <section id="tab-core" class="tab-page">
+      
+      <!-- Collapsed Profile Card to save space -->
+      <div class="card" style="padding-bottom: 5px;">
+        <div class="grid-2">
+          <div class="field-group"><label>Name</label><input type="text" id="c-name" /></div>
+          <div class="field-group"><label>Species</label><input type="text" id="c-species" /></div>
+          <div class="field-group"><label>Class</label><select id="c-class"></select></div>
+          <div class="field-group"><label>Level</label><input type="number" id="c-lvl" value="1" /></div>
+          <div class="field-group"><label>Ladder</label><select id="c-ladder"></select></div>
+          <div class="field-group"><label>Archetype</label><select id="c-arch"></select></div>
+          <div class="field-group"><label>Background</label><select id="c-background"></select></div>
+       </div>
+    </div>
+
+      <!-- BIG VITALS ROW 1 -->
+      <div class="vitals-row">
+        <div class="vital-box">
+          <label>Initiative</label>
+          <input type="number" id="init-val" class="massive" value="0" />
+        </div>
+        <div class="vital-box" style="border-color: var(--accent);">
+          <label style="color: var(--accent);">HP (Current)</label>
+          <input type="number" id="hp-cur" class="massive" value="10" />
+          <div class="hp-sub">
+            <input type="number" id="hp-max" placeholder="Max" />
+            <input type="number" id="hp-temp" placeholder="Temp" />
+          </div>
+        </div>
+        <div class="vital-box">
+          <label>Speed</label>
+          <input type="number" id="spd-val" class="massive" value="30" />
+        </div>
+      </div>
+
+      <!-- BIG VITALS ROW 2 -->
+      <div class="vitals-row">
+        <div class="vital-box">
+          <label>Hit Dice</label>
+          <input type="text" id="hd-val" class="massive" value="1d10" />
+        </div>
+        <div class="vital-box">
+          <label>Armor Class</label>
+          <input type="number" id="ac-val" class="massive" value="10" />
+        </div>
+        <div class="vital-box">
+          <label>Proficiency</label>
+          <div id="prof-display" class="massive">+2</div>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN STATS GRID -->
+      <div class="stats-grid-2col">
+        <!-- STR -->
+        <div class="stat-card-new">
+          <div class="stat-name">Strength</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-str" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-str" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-str"> Save</label><span id="sv-str" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- INT -->
+        <div class="stat-card-new">
+          <div class="stat-name">Intelligence</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-int" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-int" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-int"> Save</label><span id="sv-int" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- DEX -->
+        <div class="stat-card-new">
+          <div class="stat-name">Dexterity</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-dex" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-dex" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-dex"> Save</label><span id="sv-dex" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- WIS -->
+        <div class="stat-card-new">
+          <div class="stat-name">Wisdom</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-wis" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-wis" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-wis"> Save</label><span id="sv-wis" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- CON -->
+        <div class="stat-card-new">
+          <div class="stat-name">Constitution</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-con" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-con" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-con"> Save</label><span id="sv-con" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- CHA -->
+        <div class="stat-card-new">
+          <div class="stat-name">Charisma</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-cha" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-cha" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-cha"> Save</label><span id="sv-cha" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+        <!-- VIGOR (Spans Full Width at Bottom) -->
+        <div class="stat-card-new full-width">
+          <div class="stat-name">Vigor</div>
+          <div class="stat-cols">
+            <div class="stat-col"><label>Score</label><input type="number" id="s-vig" class="stat-score" value="10"></div>
+            <div class="stat-col"><label>Mod</label><span id="m-vig" class="stat-mod">+0</span></div>
+            <div class="stat-col"><label><input type="checkbox" id="svS-vig"> Save</label><span id="sv-vig" class="stat-mod">+0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEPARATE DEATH SAVES CARD -->
+      <div class="card">
+        <h3>Death Saves</h3>
+        <div class="death-box">
+          <div class="death-group success">
+            SUCCESS
+            <input type="checkbox" id="ds-s1" />
+            <input type="checkbox" id="ds-s2" />
+            <input type="checkbox" id="ds-s3" />
+          </div>
+          <div class="death-group fail">
+            FAIL
+            <input type="checkbox" id="ds-f1" />
+            <input type="checkbox" id="ds-f2" />
+            <input type="checkbox" id="ds-f3" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 3: COMBAT (Armor + Weapons) -->
+    <section id="tab-combat" class="tab-page">
+      <div class="card">
+  <h3>Armor</h3>
+  <div class="field-group">
+    <label>Armor Type</label>
+    <select id="armor-type">
+      <option value="__all__">-- Select Type --</option>
+      <option value="Light Armor">Light Armor</option>
+      <option value="Medium Armor">Medium Armor</option>
+      <option value="Heavy Armor">Heavy Armor</option>
+    </select>
+  </div>
+  <div class="field-group">
+    <label>Armor Preset (auto-calculates AC)</label>
+    <select id="armor-preset"></select>
+  </div>
+  <div class="grid-2">
+    <div class="field-group"><label>Armor Name</label><input type="text" id="armor-name" /></div>
+    <div class="field-group"><label>Properties</label><input type="text" id="armor-props" /></div>
+  </div>
+</div>
+
+      <div class="card">
+        <h3>Weapons</h3>
+        <div id="weapons-container"></div>
+        <button type="button" id="btn-add-weapon" class="btn btn-primary" style="margin-top:10px;">+ Add Weapon</button>
+      </div>
+
+      <div class="card">
+        <h3>Credits & Gear</h3>
+        <div class="field-group"><label>Credits (₡)</label><input type="number" id="credits" /></div>
+        <div class="field-group"><label>Inventory</label><textarea id="inventory" rows="4"></textarea></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SKILLS -->
+    <section id="tab-skills" class="tab-page">
+      <div class="card">
+        <h2>Skill Proficiencies</h2>
+        <p style="font-size:0.75rem;color:var(--muted);margin-bottom:10px;">Check Prof for proficiency. Check Exp for expertise (double bonus).</p>
+        <div id="skills-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ABILITIES -->
+        <!-- TAB 5: ABILITIES -->
+    <section id="tab-abilities" class="tab-page">
+      <div class="card"><h2>Ladder Features</h2><div id="ladder-box"></div></div>
+      <div class="card"><h2>Class Features</h2><div id="class-box"></div></div>
+      <div class="card"><h2>Archetype Features</h2><div id="archetype-box"></div></div>
+      <div class="card"><h2>Custom Notes</h2><textarea id="feat-notes" rows="5"></textarea></div>
+    </section>
+
+    <!-- TAB 6: MAGIC -->
+    <section id="tab-magic" class="tab-page">
+      <!-- 1. Dark Magic Resource Dashboard -->
+      <div class="card">
+          <h2>Dark Magic Dashboard</h2>
+          
+          <div class="grid-2">
+              <!-- Vessel Tracker -->
+              <div class="field-group">
+                  <label>Vessel (Current / Max)</label>
+                  <div style="display: flex; align-items: center; gap: 0.25rem;">
+                      <input type="number" id="m-vessel-cur" value="0" min="0" style="text-align: center; font-weight: bold;">
+                      <span style="padding: 0 5px; font-weight: bold; color: var(--muted, #888);">/</span>
+                      <input type="number" id="m-vessel-max" value="0" min="0" style="text-align: center; font-weight: bold;">
+                  </div>
+                  <div class="btn-group" style="margin-top: 5px;">
+                      <button type="button" class="btn btn-sm" id="m-vessel-sub1">-1</button>
+                      <button type="button" class="btn btn-sm" id="m-vessel-add1">+1</button>
+                      <button type="button" class="btn btn-sm btn-primary" id="m-vessel-refill">Refill</button>
+                  </div>
+              </div>
+
+              <!-- Asset Points -->
+              <div class="field-group">
+                  <label>Available Assets</label>
+                  <input type="number" id="m-assets" value="0" min="0">
+                  <small style="font-size:0.75rem;color:var(--muted);">Spent to unlock Paths/Spells</small>
+              </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 10px;">
+              <!-- River Capacity -->
+              <div class="field-group">
+                  <label>River Slots</label>
+                  <div style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 4px; padding: 0.5rem; text-align: center; font-size: 1.25rem; font-weight: bold; color: var(--accent);">
+                      <span id="m-river-count">0</span> / <span id="m-river-max">0</span>
+                  </div>
+                  <small style="font-size:0.75rem;color:var(--muted);">Max = Vigor Modifier</small>
+              </div>
+
+              <!-- Exhaustion Tracker -->
+              <div class="field-group">
+                  <label>Exhaustion Level</label>
+                  <select id="m-exhaustion">
+                      <option value="0">0 - Normal</option>
+                      <option value="1">1 - Disadv. Ability Checks</option>
+                      <option value="2">2 - Speed & Max Vessel Halved</option>
+                      <option value="3">3 - Disadv. Attacks & Saves</option>
+                      <option value="4">4 - HP Max & Vessel Halved</option>
+                      <option value="5">5 - Speed & Vessel = 0</option>
+                      <option value="6">6 - Death</option>
+                  </select>
+                  <small id="m-exhaustion-note" style="font-size:0.75rem;color:#ff4d4d;"></small>
+              </div>
+          </div>
+      </div>
+
+      <!-- 2. The River (Quick-Cast Dock) -->
+      <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+              <h2>The River <small style="color:var(--muted); font-size:0.8rem;">(Quick-Cast Bank)</small></h2>
+              <span style="font-size:0.75rem; background: rgba(0, 180, 216, 0.15); color: #00b4d8; border: 1px solid #00b4d8; padding: 0.2rem 0.5rem; border-radius: 4px;">1 Min &rarr; Action | 1 Action &rarr; Bonus | Bonus &rarr; Free (1/turn)</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--muted); margin-top:5px;">Spells slotted here cast faster. Swap during rests. (No Rituals allowed).</p>
+          <div id="river-slots-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 10px;">
+              <!-- Dynamic River Slots rendered by JS -->
+          </div>
+      </div>
+
+      <!-- 3. Known Spells & Rituals -->
+      <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+              <h2>Known Spells & Rituals</h2>
+              <div class="btn-group">
+                  <button type="button" class="btn btn-sm active">All</button>
+                  <button type="button" class="btn btn-sm">In River</button>
+                  <button type="button" class="btn btn-sm">Rituals</button>
+              </div>
+          </div>
+          <div id="known-spells-list" style="margin-top:10px;">
+              <p style="font-size:0.8rem;color:var(--muted);">No dark spells acquired yet. Unlock paths in the Dark Sequence below to buy spells.</p>
+          </div>
+      </div>
+
+      <!-- 4. Dark Sequence (Path & Spell Store) -->
+      <div class="card">
+          <h2>Dark Sequence (Paths & Spells)</h2>
+          <p style="font-size:0.8rem;color:var(--muted);">Unlock a Path (2 Assets) to gain access to its Root and higher-tier spells.</p>
+          <div id="dark-sequence-container">
+              <!-- Dynamic Dark Sequence Paths rendered by JS -->
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
