@@ -1059,6 +1059,23 @@ document.addEventListener('DOMContentLoaded', () => {
       saveCurrent();
     });
   }
+    // Auto-calculate Max Vessel button
+  const btnVesselAuto = $('m-vessel-auto-btn');
+  if (btnVesselAuto) {
+    btnVesselAuto.addEventListener('click', () => {
+      const lvl = Math.max(1, parseInt(val('c-lvl'), 10) || 1);
+      const vigorScore = parseInt(val('s-vig'), 10) || 10;
+      const baseVessel = vigorScore >= 8 ? Math.floor(vigorScore / 2) + lvl : 0;
+      const exLevel = parseInt(val('m-exhaustion'), 10) || 0;
+      
+      let finalVessel = baseVessel;
+      if (exLevel >= 5) finalVessel = 0;
+      else if (exLevel >= 2) finalVessel = Math.floor(baseVessel / 2);
+
+      val('m-vessel-max', finalVessel);
+      saveCurrent();
+    });
+  }
   
   if ($('c-ladder')) $('c-ladder').addEventListener('change', () => {
     const ch = chars.find(x => x.id === activeId);
