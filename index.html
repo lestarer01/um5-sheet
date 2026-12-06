@@ -245,9 +245,8 @@
           
           <div class="grid-2">
               <!-- Vessel Tracker -->
-              <!-- In index.html under the Vessel / Magic section -->
-<div class="field-group">
-  <label>Vessel (Current / Max)</label>
+              <div class="field-group">
+                    <label>Vessel (Current / Max)</label>
   <div style="display:flex; align-items:center; gap:6px;">
     <input type="number" id="m-vessel-cur" min="0" style="width:70px; text-align:center;" />
     <span>/</span>
@@ -257,6 +256,12 @@
   <small id="m-vessel-calc-hint" style="font-size:0.7rem; color:var(--muted);"></small>
   <div id="m-exhaustion-note" style="font-size:0.75rem; color:var(--danger); margin-top:2px;"></div>
 </div>
+                  <div class="btn-group" style="margin-top: 5px;">
+                      <button type="button" class="btn btn-sm" id="m-vessel-sub1">-1</button>
+                      <button type="button" class="btn btn-sm" id="m-vessel-add1">+1</button>
+                      <button type="button" class="btn btn-sm btn-primary" id="m-vessel-refill">Refill</button>
+                  </div>
+              </div>
 
               <!-- Asset Points -->
               <div class="field-group">
