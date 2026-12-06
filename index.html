@@ -245,19 +245,18 @@
           
           <div class="grid-2">
               <!-- Vessel Tracker -->
-              <div class="field-group">
-                  <label>Vessel (Current / Max)</label>
-                  <div style="display: flex; align-items: center; gap: 0.25rem;">
-                      <input type="number" id="m-vessel-cur" value="0" min="0" style="text-align: center; font-weight: bold;">
-                      <span style="padding: 0 5px; font-weight: bold; color: var(--muted, #888);">/</span>
-                      <input type="number" id="m-vessel-max" value="0" min="0" style="text-align: center; font-weight: bold;">
-                  </div>
-                  <div class="btn-group" style="margin-top: 5px;">
-                      <button type="button" class="btn btn-sm" id="m-vessel-sub1">-1</button>
-                      <button type="button" class="btn btn-sm" id="m-vessel-add1">+1</button>
-                      <button type="button" class="btn btn-sm btn-primary" id="m-vessel-refill">Refill</button>
-                  </div>
-              </div>
+              <!-- In index.html under the Vessel / Magic section -->
+<div class="field-group">
+  <label>Vessel (Current / Max)</label>
+  <div style="display:flex; align-items:center; gap:6px;">
+    <input type="number" id="m-vessel-cur" min="0" style="width:70px; text-align:center;" />
+    <span>/</span>
+    <input type="number" id="m-vessel-max" min="0" style="width:70px; text-align:center;" />
+    <button type="button" class="btn btn-sm" id="m-vessel-auto-btn" title="Calculate base Max Vessel: Floor(Vig/2) + Level" style="font-size:0.7rem; padding:4px 8px; background:var(--accent2); color:#000;">Auto</button>
+  </div>
+  <small id="m-vessel-calc-hint" style="font-size:0.7rem; color:var(--muted);"></small>
+  <div id="m-exhaustion-note" style="font-size:0.75rem; color:var(--danger); margin-top:2px;"></div>
+</div>
 
               <!-- Asset Points -->
               <div class="field-group">
