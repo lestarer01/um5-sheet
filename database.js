@@ -104,6 +104,62 @@ const LADDER_DATA = {
 };
 
 const CLASS_DATA = {
+      'Civilian': {
+    desc: 'An everyday person thrown into extraordinary circumstances, surviving through sheer luck, instincts, and heroic fortune.',
+    hitDie: 'd8',
+    primaryStat: 'Any',
+    abilities: [
+      { level: 1, name: 'Luck Dice', desc: 'Pool = 4 + highest ability mod (min 1). Roll Initiative: draw & roll active dice (Draw 2 at L1, 3 at L5, 4 at L9, 5 at L13, 6 at L17). Spend dice for d20 roll bonuses (+Die Value), single color effects, or Combine dice (matching color/Wild values double; adds to DCs or damage/healing).' },
+      { level: 1, name: 'Hero Talents', desc: 'Gain 1 Hero Talent at 1st level, and an additional talent at 2nd level and every two levels thereafter (4th, 6th, 8th, 10th, 12th, 14th, 16th, 18th, and 20th).' },
+      { level: 2, name: 'Avoidance (+1)', desc: 'As long as you are wearing no armor, you gain a +1 bonus to AC (+2 at L6, +3 at L10, +4 at L14).' },
+      { level: 3, name: 'Archetype Feature', desc: 'Gain a feature from your chosen Archetype (or forgo it to gain an extra Hero Talent).' },
+      { level: 5, name: 'Luck Dice Upgrade (Draw 3)', desc: 'Your active Luck Dice draw after rolling initiative increases to 3 dice.' },
+      { level: 6, name: 'Avoidance (+2)', desc: 'Your unarmored AC bonus from Avoidance increases to +2.' },
+      { level: 7, name: 'Archetype Feature', desc: 'Gain a feature from your chosen Archetype (or forgo it for an extra Hero Talent).' },
+      { level: 9, name: 'Luck Dice Upgrade (Draw 4)', desc: 'Your active Luck Dice draw after rolling initiative increases to 4 dice.' },
+      { level: 10, name: 'Avoidance (+3)', desc: 'Your unarmored AC bonus from Avoidance increases to +3.' },
+      { level: 11, name: 'Archetype Feature', desc: 'Gain a feature from your chosen Archetype (or forgo it for an extra Hero Talent).' },
+      { level: 13, name: 'Luck Dice Upgrade (Draw 5)', desc: 'Your active Luck Dice draw after rolling initiative increases to 5 dice.' },
+      { level: 14, name: 'Avoidance (+4)', desc: 'Your unarmored AC bonus from Avoidance increases to +4.' },
+      { level: 15, name: 'Archetype Feature', desc: 'Gain a feature from your chosen Archetype (or forgo it for an extra Hero Talent).' },
+      { level: 17, name: 'Luck Dice Upgrade (Draw 6)', desc: 'Your active Luck Dice draw after rolling initiative increases to 6 dice.' },
+      { level: 18, name: 'Archetype Feature', desc: 'Gain a feature from your chosen Archetype (or forgo it for an extra Hero Talent).' },
+      { level: 20, name: 'Chosen One', desc: '1/long rest: If you are reduced to 0 HP and healed before taking a short rest, return all spent luck dice to the supply and draw again as if you just rolled initiative.' }
+    ],
+    choiceMenu: {
+      name: 'Hero Talents',
+      hint: 'Select talents fueled by your luck and survivor instincts.',
+      levels: [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      options: {
+        'Born Lucky': 'If you discard more than three additional luck dice via combining, return one of your choice to your die supply.',
+        'Bravely Ran Away': 'When activating a Speed (White) die, you also stand from prone for free and gain advantage on escaping grapples until the start of your next turn.',
+        'Comedy Sidekick': 'Anytime you roll a natural 1 with ANY dice (including damage rolls), increase the value of one unused rolled luck die by 1 (max 6).',
+        'Do I Feel Lucky': 'When activating an Attack (Red) die, you can make one additional attack as part of the same action (does not benefit from the attack die).',
+        'Foolish Fortune': 'After rolling luck dice following Initiative, select one rolled die and set its result to 6.',
+        'Happy Accidents': 'When adding matched dice (from combining dice), increase the total combined result by +3.',
+        'Improving The Odds': 'Immediately after rolling luck dice following Initiative, increase all Wild (Purple) die results by +2 (max 6).',
+        'It\'s All In The Reflexes': 'Before an ability check, lock a random luck die from your supply onto your character sheet to gain advantage on the check. Die remains locked until a long rest.',
+        'Kismet': [
+          'Tier 1: Permanently increase your luck die pool by +1.',
+          'Tier 2: Permanently increase your luck die pool by an additional +1.',
+          'Tier 3: Permanently increase your luck die pool by an additional +1 (max +3 total).'
+        ],
+        'Luck Of The Whatever': 'After rolling luck dice following Initiative, you can re-roll up to two dice and keep the higher values.',
+        'Lucky Star': [
+          'Tier 1: Permanently increase your luck die draw by +1.',
+          'Tier 2: Permanently increase your luck die draw by an additional +1 (max +2 total).'
+        ],
+        'Make Your Own Luck': [
+          'Tier 1: Spend a Hit Die as a bonus action to draw 2 additional luck dice from your supply.',
+          'Tier 2: When spending a Hit Die, draw 3 additional luck dice instead of 2.'
+        ],
+        'Protagonist': 'When an ally in line of sight suffers a critical hit or drops to 0 HP, recover 1 spent luck die of your choice (re-roll and add immediately to your active dice).',
+        'Stormtrooper Aim': 'When activating a Defense (Black) die, you are also treated as having taken the Dodge action until the start of your next turn.',
+        'Stroke Of Luck': 'Anytime you roll a natural 20 on an attack roll or ability check, return 1 spent luck die to your supply or draw 1 luck die from your supply.',
+        'We\'re All Lucky': 'When activating a Recovery (Green) die, one ally within 5 ft can also spend a Hit Die and recover that die\'s maximum value.'
+      }
+    }
+  },
     'Face': {
     desc: 'The smooth talker, the negotiator, and the haggler.',
     hitDie: 'd8',
