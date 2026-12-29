@@ -460,7 +460,7 @@ const CLASS_DATA = {
       {
         name: 'Solid Skills',
         hint: 'Select specialized tactical abilities at levels 1, 4, 7, 10, 13, 16, and 19.',
-        levels: [1, 4, 7, 10, 13, 16, 19],
+        levels: [1, 4, 7, 13, 16, 19],
         options: {
           'Around Corners': 'Aware of the location of hidden/invisible creatures within 10 ft as long as you are not deaf.',
           'Automatic': '+2 additional uses of Procedural Memory (can only be selected once).',
